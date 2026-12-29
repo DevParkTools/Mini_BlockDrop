@@ -10,6 +10,7 @@ DPSettings.setup({
     optRow('sound','range','효과음','sfx',{done:()=>sfx.select()}),
     {tab:'sound',type:'toggle',label:'소리 끄기',get:()=>muted,set:v=>{muted=v;}},
     optRow('screen','toggle','화면 흔들림','shake'),
+    DPGfx.row,
     optRow('control','toggle','화면 밀기','swipe',{hint:'밀어서 이동, 톡 치면 회전, 위로 튕기면 드롭, 길게 누르면 홀드',when:()=>touch}),
     optRow('control','choice','좌우 반복 속도','das',{options:[[0,'느림'],[1,'보통'],[2,'빠름']]}),
     optRow('control','range','버튼 크기','bsz',{min:.8,max:1.3,when:()=>touch}),

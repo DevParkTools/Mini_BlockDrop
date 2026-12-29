@@ -1,4 +1,42 @@
 'use strict';
+const dropTrails=[],dropRib=new DPGfx.Ribbon(5);
+function addDropTrail(g,d){
+  const cur=g.cur,n=cur.m.length;
+  if(dropTrails.length>24)dropTrails.splice(0,8);
+  for(let j=0;j<n;j++){
+    for(let i=0;i<n;i++){
+      if(!cur.m[i][j])continue;
+      dropTrails.push({g,c:cur.x+j,y0:Math.max(0,cur.y+i-d-HIDDEN),y1:cur.y+i-HIDDEN,t:performance.now(),col:COLORS[cur.t]});
+      break;
+    }
+  }
+}
+function drawDropTrails(g,bx,by,cs){
+  const now=performance.now();
+  for(let i=dropTrails.length-1;i>=0;i--){
+    const q=dropTrails[i],k=(now-q.t)/320;
+    if(k>=1){dropTrails.splice(i,1);continue;}
+    if(q.g!==g||q.y1<=q.y0)continue;
+    dropRib.clear();
+    const x=bx+(q.c+0.5)*cs,a=by+(q.y0+(q.y1-q.y0)*k)*cs,b=by+q.y1*cs;
+    for(let j=0;j<5;j++)dropRib.push(x,a+(b-a)*j/4);
+    dropRib.draw(ctx,cs*0.46*(1-k*0.6),q.col,0.7*(1-k),'#ffffff');
+  }
+}
+function drawBoardAO(g,bx,by,cs){
+  const b=g.board,z=cs*0.42;
+  for(let r=HIDDEN;r<ROWS;r++){
+    const row=b[r];
+    for(let c=0;c<COLS;c++){
+      if(row[c])continue;
+      const x=bx+c*cs,y=by+(r-HIDDEN)*cs;
+      if(r>HIDDEN&&b[r-1][c])ctx.drawImage(DPGfx.edge(0),x,y,cs,z);
+      if(c<COLS-1&&row[c+1])ctx.drawImage(DPGfx.edge(1),x+cs-z,y,z,cs);
+      if(r<ROWS-1&&b[r+1][c])ctx.drawImage(DPGfx.edge(2),x,y+cs-z,cs,z);
+      if(c>0&&row[c-1])ctx.drawImage(DPGfx.edge(3),x,y,z,cs);
+    }
+  }
+}
 function drawGame(g,hue){
   const v=g.view;
   const bx=v.bx,by=v.by,cs=v.cs;
@@ -58,6 +96,7 @@ function drawGame(g,hue){
       if(t)cellT(g,t,bx+c*cs,by+(r-HIDDEN)*cs,cs,1);
     }
   }
+  if(!classic&&DPGfx.on){drawBoardAO(g,bx,by,cs);drawDropTrails(g,bx,by,cs);}
   if(!classic&&g.flashT>0&&g.flashCells){
     ctx.fillStyle='rgba(255,255,255,'+(g.flashT/0.28*0.6)+')';
     for(let i=0;i<g.flashCells.length;i++){

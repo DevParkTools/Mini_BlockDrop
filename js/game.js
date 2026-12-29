@@ -185,6 +185,7 @@ class Game{
     const cur=this.cur;
     let d=0;
     while(!this.collides(cur.m,cur.x,cur.y+1)){cur.y++;d++;}
+    if(d>1&&this.cfg.mode!=='classic')addDropTrail(this,d);
     if(d>0)this.lastRot=false;
     this.score+=d*2;
     burstPiece(this);

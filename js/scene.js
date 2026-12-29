@@ -507,11 +507,18 @@ class Scene{
     for(;x<this.vw;x+=w)ctx.drawImage(img,x,y,w+0.4,h);
   }
   bg(th,vw){
-    const g=ctx.createLinearGradient(0,0,0,GY);
-    g.addColorStop(0,th.sky[0]);
-    g.addColorStop(1,th.sky[1]);
-    ctx.fillStyle=g;
-    ctx.fillRect(0,0,vw,VH);
+    const ti=THEMES.indexOf(th),air=DPGfx.on&&th.orb?themeAir(ti):null;
+    if(air){
+      ctx.fillStyle=th.sky[1];
+      ctx.fillRect(0,GY,vw,VH-GY);
+      ctx.drawImage(air[0],0,0,vw,GY);
+    }else{
+      const g=ctx.createLinearGradient(0,0,0,GY);
+      g.addColorStop(0,th.sky[0]);
+      g.addColorStop(1,th.sky[1]);
+      ctx.fillStyle=g;
+      ctx.fillRect(0,0,vw,VH);
+    }
     if(th.stars){
       for(let i=0;i<this.twinkle.length;i++){
         const t=this.twinkle[i];
@@ -521,7 +528,6 @@ class Scene{
       }
       ctx.globalAlpha=1;
     }
-    const ti=THEMES.indexOf(th);
     const orb=art('orb'+ti);
     if(orb)ctx.drawImage(orb,vw*0.8-30,18,60,40);
     else if(th.orb){
@@ -536,6 +542,7 @@ class Scene{
     for(let i=0;i<this.clouds.length;i++){
       const c=this.clouds[i];
       const sx=(((c.x-this.cam*0.15)%cw)+cw)%cw-60;
+      if(air){ctx.drawImage(air[1+i%2],sx-26*c.s,c.y-20*c.s,70*c.s,35*c.s);continue;}
       const cl=art('cloud'+ti);
       if(cl){ctx.drawImage(cl,sx+9*c.s-23*c.s,c.y-18*c.s,46*c.s,27*c.s);continue;}
       ctx.beginPath();
@@ -545,6 +552,7 @@ class Scene{
       ctx.fill();
     }
     ctx.globalAlpha=1;
+    if(air&&!th.stars)DPGfx.flare(ctx,vw*0.8,38,vw*0.45,GY*0.75,30,0.45,th.orb);
     if(this.warm!==ti){this.warm=ti;warmTheme(ti);}
     const far=art('far'+ti),near=art('near'+ti),gnd=art('ground'+ti);
     if(far&&near&&gnd){
@@ -727,6 +735,24 @@ class Scene{
   }
 }
 
+const AIRC={};
+let airAt=0;
+function mixHex(a,b,k){
+  const p=parseInt(a.slice(1),16),q=parseInt(b.slice(1),16);
+  const m=s=>Math.round((p>>s&255)*(1-k)+(q>>s&255)*k);
+  return '#'+(m(16)<<16|m(8)<<8|m(0)|1<<24).toString(16).slice(1);
+}
+function themeAir(ti){
+  const a=AIRC[ti]||(AIRC[ti]=[]);
+  if(a.length===3)return a;
+  const now=performance.now();
+  if(now-airAt<30)return null;
+  const th=THEMES[ti];
+  if(a.length===0)a.push(DPGfx.sky({top:th.sky[0],low:th.sky[1],sun:th.orb,x:0.8,y:0.32,mie:th.stars?0.3:0.6}));
+  else a.push(DPGfx.cloud(ti*7+a.length*3,th.cloud,mixHex(th.cloud,th.sky[0],0.6)));
+  airAt=performance.now();
+  return a.length===3?a:null;
+}
 function burstRows(g,rows){
   const v=g.view;
   for(let k=0;k<rows.length;k++){

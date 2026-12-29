@@ -24,6 +24,10 @@ function draw(){
     if(S&&L.scene)S.draw(L.scene.x,L.scene.y,L.scene.w,L.scene.h);
     if(L.ds)drawDsFront();
     drawGame(P,hue);
+    if(P.clearing&&P.clearing.rows.length>3&&DPGfx.on){
+      const v=P.view,k=0.5*(1-P.clearing.t/P.clearing.dur),q=canvas.width/W;
+      DPGfx.radial(ctx,(v.bx+COLS*v.cs/2)*q,(v.by+(P.clearing.rows[1]-HIDDEN)*v.cs)*q,k);
+    }
     drawHudP();
     if(A){
       drawGame(A,hue);
