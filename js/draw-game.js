@@ -33,13 +33,14 @@ function drawGame(g,hue){
     for(let i=1;i<COLS;i++){ctx.moveTo(bx+i*cs,by);ctx.lineTo(bx+i*cs,by+VIS*cs);}
     for(let j=1;j<VIS;j++){ctx.moveTo(bx,by+j*cs);ctx.lineTo(bx+COLS*cs,by+j*cs);}
     ctx.stroke();
-    ctx.save();
-    ctx.shadowColor='hsl('+hue+',100%,60%)';
-    ctx.shadowBlur=cs*0.6;
+    ctx.strokeStyle='hsla('+hue+',100%,60%,0.16)';
+    for(let i=3;i>0;i--){
+      ctx.lineWidth=2+i*cs*0.2;
+      ctx.strokeRect(bx-1,by-1,COLS*cs+2,VIS*cs+2);
+    }
     ctx.strokeStyle='hsla('+hue+',100%,72%,0.85)';
     ctx.lineWidth=2;
     ctx.strokeRect(bx-1,by-1,COLS*cs+2,VIS*cs+2);
-    ctx.restore();
     let total=0;
     for(let i=0;i<g.pending.length;i++)total+=g.pending[i];
     if(total>0){
@@ -68,7 +69,7 @@ function drawGame(g,hue){
   if(cur&&!g.clearing){
     const n=cur.m.length;
     const col=COLORS[cur.t];
-    if(g.cfg.ghost){
+    if(g.cfg.ghost&&OPT.ghost){
       let gy=cur.y;
       while(!g.collides(cur.m,cur.x,gy+1))gy++;
       if(gy!==cur.y){

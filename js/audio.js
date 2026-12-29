@@ -1,5 +1,5 @@
 'use strict';
-let ac=null,muted=false;
+let ac=null,muted=false,musicOn=false;
 function audio(){
   if(!ac){
     try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){ac=null;}
@@ -8,14 +8,15 @@ function audio(){
   return ac;
 }
 function tone(f,d,type,v,delay,slide){
-  if(muted||!ac)return;
+  const k=musicOn?OPT.bgm:OPT.sfx;
+  if(muted||!ac||k<=0)return;
   const t=ac.currentTime+(delay||0);
   const o=ac.createOscillator();
   const gn=ac.createGain();
   o.type=type||'square';
   o.frequency.setValueAtTime(f,t);
   if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
-  gn.gain.setValueAtTime(v||0.05,t);
+  gn.gain.setValueAtTime((v||0.05)*k,t);
   gn.gain.exponentialRampToValueAtTime(0.0001,t+d);
   o.connect(gn);
   gn.connect(ac.destination);
@@ -26,12 +27,13 @@ const sfx={
   move(){tone(300,0.04,'square',0.02);},
   rotate(){tone(520,0.05,'triangle',0.04);},
   lock(){tone(140,0.09,'sine',0.09,0,70);},
-  hard(){tone(220,0.12,'sawtooth',0.05,0,60);},
+  hard(){vib(15);tone(220,0.12,'sawtooth',0.05,0,60);},
   hold(){tone(420,0.08,'triangle',0.05,0,620);},
-  garbage(){tone(120,0.18,'sawtooth',0.06,0,50);},
+  garbage(){vib(40);tone(120,0.18,'sawtooth',0.06,0,50);},
   select(){tone(660,0.06,'triangle',0.05);},
   stomp(){tone(380,0.07,'square',0.05,0,820);tone(980,0.05,'triangle',0.04,0.05);},
   clear(n){
+    vib(12+n*8);
     const base=[523,587,659,784,1047];
     for(let i=0;i<=Math.min(n,4);i++)tone(base[i],0.12,'triangle',0.06,i*0.06);
   },
@@ -81,7 +83,7 @@ function rngSeed(a){
   };
 }
 function noiseHit(delay,d,v){
-  if(muted||!ac)return;
+  if(muted||!ac||OPT.bgm<=0)return;
   if(!M.buf){
     M.buf=ac.createBuffer(1,Math.floor(ac.sampleRate*0.25),ac.sampleRate);
     const ch=M.buf.getChannelData(0);
@@ -94,7 +96,7 @@ function noiseHit(delay,d,v){
   hp.type='highpass';
   hp.frequency.value=6000;
   src.buffer=M.buf;
-  gn.gain.setValueAtTime(v,t);
+  gn.gain.setValueAtTime(v*OPT.bgm,t);
   gn.gain.exponentialRampToValueAtTime(0.0001,t+d);
   src.connect(hp);
   hp.connect(gn);
@@ -168,7 +170,9 @@ function musicTick(){
       M.th=want;
       buildBar();
     }
+    musicOn=true;
     playStep(M.step,M.next);
+    musicOn=false;
     M.next+=60/MUS[M.th].bpm/4*(1-0.22*M.danger);
     M.step=(M.step+1)%16;
     if(M.step===0)M.bar++;

@@ -9,7 +9,7 @@ function hitButton(p){
     const b=btns[i];
     if(!b.ui&&!touch)continue;
     const d=Math.hypot(p.x-b.x,p.y-b.y);
-    if(d<=b.r*1.2&&d<bd){best=b;bd=d;}
+    if(d<=Math.max(b.r*1.25,26)&&d<bd){best=b;bd=d;}
   }
   return best;
 }
@@ -21,7 +21,7 @@ canvas.addEventListener('pointerdown',e=>{
   if(state==='play'){
     const b=hitButton(p);
     if(!b){
-      if(P&&(touch||e.pointerType==='touch'||e.pointerType==='pen')){
+      if(P&&OPT.swipe&&(touch||e.pointerType==='touch'||e.pointerType==='pen')){
         const gs={x0:p.x,y0:p.y,lx:p.x,ly:p.y,ax:0,ay:0,t0:performance.now(),moved:false,done:false,mode:''};
         gs.timer=setTimeout(()=>{
           if(!gs.moved&&!gs.done&&gest.has(e.pointerId)){
@@ -39,6 +39,7 @@ canvas.addEventListener('pointerdown',e=>{
     active.set(e.pointerId,b.id);
     pressed[b.id]=(pressed[b.id]||0)+1;
     press(b.id);
+    vib(6);
     try{canvas.setPointerCapture(e.pointerId);}catch(err){}
     return;
   }

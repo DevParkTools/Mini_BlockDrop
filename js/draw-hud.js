@@ -276,7 +276,7 @@ function drawButtons(){
     const bi=tint(down?'rounddn':'round',b.id==='hard'||b.id==='hold'?'#e08a3c':'#5f74c8');
     if(bi){
       const d=b.r*2.2;
-      ctx.globalAlpha=0.94;
+      ctx.globalAlpha=b.ui?0.94:OPT.bop;
       ctx.drawImage(bi,b.x-d/2,b.y-d/2,d,d);
       ctx.globalAlpha=1;
       let lb=b.label;

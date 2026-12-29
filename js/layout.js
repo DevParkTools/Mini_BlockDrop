@@ -2,7 +2,7 @@
 function layout(){
   W=window.innerWidth;
   H=window.innerHeight;
-  dpr=Math.min(window.devicePixelRatio||1,2);
+  dpr=DPQuality.ratio;
   canvas.width=Math.round(W*dpr);
   canvas.height=Math.round(H*dpr);
   canvas.style.width=W+'px';
@@ -98,7 +98,23 @@ function layout(){
       }
     }
   }
+  tuneButtons();
   buildMenu();
+}
+function tuneButtons(){
+  const at={};
+  for(let i=0;i<btns.length;i++){
+    const b=btns[i];
+    if(b.ui)continue;
+    b.r*=OPT.bsz;
+    if(OPT.left)b.x=W-b.x;
+    at[b.id]=b;
+  }
+  if(!OPT.left)return;
+  for(const p of [['left','right'],['rotL','rotR']]){
+    const a=at[p[0]],b=at[p[1]];
+    if(a&&b){const x=a.x;a.x=b.x;b.x=x;}
+  }
 }
 
 function layoutDs(modern,land,ur){

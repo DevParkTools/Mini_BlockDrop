@@ -15,8 +15,6 @@ function drawMenu(){
     const hue=state==='setupB'?340:(state==='setupM'?130:(state==='setupC'?40:210));
     const pw=bwp+Math.min(W,H)*0.1,px=cx-pw/2,py=state==='pause'?H*0.12:menuHdr.top,ph2=y2+Math.min(W,H)*0.05-py;
     ctx.save();
-    ctx.shadowColor='rgba(0,0,0,0.6)';
-    ctx.shadowBlur=24;
     rr(px,py,pw,ph2,Math.min(W,H)*0.035);
     const pg=ctx.createLinearGradient(0,py,0,py+ph2);
     pg.addColorStop(0,'hsla('+hue+',45%,22%,0.94)');
@@ -56,7 +54,7 @@ function drawMenu(){
   }else if(state==='help'){
     const hs2=Math.min(W*0.036,H*0.034,22);
     const lh=hs2*1.35;
-    const rows=[['키보드'],'← → 이동 · ↓ 소프트 드롭','↑ / X 시계 회전 · Z 반시계 회전','Space 하드 드롭 · C / Shift 홀드','P / Esc 일시정지 · M 소리',['터치'],'화면 하단 버튼으로 모든 조작이 가능합니다','◀ ▶ 이동 · ▼ 소프트 드롭','↺ ↻ 회전 · 드롭(하드 드롭) · 홀드','필드 터치: 좌우 드래그 이동 · 탭 회전','아래로 드래그 소프트 드롭 · 위로 스와이프 드롭 · 길게 눌러 홀드','II 일시정지 · 소리',['규칙'],'스탠더드: 10줄마다 레벨 상승, 200줄 클리어','클래식: 홀드·하드 드롭 없음','VS COM: 2줄 이상 지우면 상대에게 방해 줄'];
+    const rows=[['키보드'],'← → 이동 · ↓ 소프트 드롭','↑ / X 시계 회전 · Z 반시계 회전','Space 하드 드롭 · C / Shift 홀드','P / Esc 일시정지 · M 소리',['터치'],'버튼 크기와 왼손 배치는 설정에서 바꿀 수 있습니다','◀ ▶ 이동 · ▼ 소프트 드롭','↺ ↻ 회전 · 드롭(하드 드롭) · 홀드','필드 터치: 좌우 드래그 이동 · 탭 회전','아래로 드래그 소프트 드롭 · 위로 스와이프 드롭','길게 눌러 홀드','II 일시정지 · 소리',['규칙'],'우리 집: 10줄마다 레벨 상승, 200줄이면 이사 끝','옛날 이사: 홀드·하드 드롭 없음','옆집: 2줄 이상 지우면 옆집으로 짐 떠넘기기'];
     txt('도움말',cx,H*0.07,hs2*1.5,'#fff','center','900');
     let yy=H*0.15;
     for(let i=0;i<rows.length;i++){
@@ -95,7 +93,7 @@ function drawMenu(){
       rowsT.push(['라인',P.lines,P.goal?' / '+P.goal:'']);
       rowsT.push(['레벨',P.level,'']);
       rowsT.push(['시간',fmtTime(ta?S.t:P.elapsed),'']);
-      rowsT.push(['테트리스',st.tetris,'']);
+      rowsT.push(['한 번에 네 줄',st.tetris,'']);
       if(modern){
         rowsT.push(['T-스핀',st.tspin,'']);
         rowsT.push(['최대 콤보',st.combo,'']);

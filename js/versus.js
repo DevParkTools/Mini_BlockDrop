@@ -1,10 +1,4 @@
-let vsQuitAt=0;
-function vsQuit(){
- const n=Date.now();
- if(n-vsQuitAt<2500){mp.leave();return;}
- vsQuitAt=n;
- mp.toast('한 번 더 누르면 대전을 그만둡니다');
-}
+function vsQuit(){DPSettings.open('game');}
 
 let VS=null,vsRun=false,vsT=0,vsCells='';
 function vsSend(dt){
@@ -43,7 +37,7 @@ const mp=DPMulti.setup({
   game:'Mini_BlockDrop',version:1,title:'이삿짐 떠넘기기 대결',desc:'두 줄 이상 정리하면 상대 트렁크로 짐이 넘어갑니다. 먼저 넘치는 쪽이 집니다.',
   rule:'custom',time:0,
   theme:{accent:'#ffe03a',accentInk:'#2b1d1a',bg:'#fff3dc',ink:'#2b1d1a',line:'#2b1d1a'},
-  launcher:{text:'이사 대결',css:'left:12px;top:calc(env(safe-area-inset-top,0px) + 12px)',when:()=>state==='title'},
+  launcher:{text:'이사 대결',css:'left:12px;top:calc(env(safe-area-inset-top,0px) + 12px)',when:()=>state==='title'&&!DPSettings.isOpen},
   onPrepare(m){
     VS=m;vsRun=false;vsT=0;vsCells='';
     startBattle();
@@ -52,7 +46,7 @@ const mp=DPMulti.setup({
     if(m.mode==='ai'){
       P.onAttack=n=>A.receive(n);
       A.onAttack=n=>P.receive(n);
-      AI=new Ai(A,[0,2,3][m.level]);
+      AI=new Ai(A,[0,1,2][m.level]);
     }else{
       AI=null;
       A.cur=null;
@@ -69,4 +63,4 @@ const mp=DPMulti.setup({
   onEnd(){vsRun=false;P.releaseAll();},
   onExit(){VS=null;vsRun=false;menuAction('menu');}
 });
-DPRotate.button({css:'left:128px;top:14px',when:()=>(state==='title'||state==='pause')&&!mp.busy});
+DPRotate.button({css:'left:128px;top:14px',when:()=>(state==='title'||state==='pause')&&!mp.busy&&!DPSettings.isOpen});

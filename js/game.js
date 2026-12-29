@@ -474,7 +474,7 @@ class Game{
     if(!this.dasDir)return;
     this.dasT+=dt;
     if(!this.dasRep){
-      if(this.dasT>=this.cfg.das){
+      if(this.dasT>=this.cfg.das*DAS_K[OPT.das]){
         this.dasRep=true;
         this.dasT=0;
         if(this.cur)this.move(this.dasDir);

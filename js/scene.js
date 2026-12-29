@@ -545,6 +545,7 @@ class Scene{
       ctx.fill();
     }
     ctx.globalAlpha=1;
+    if(this.warm!==ti){this.warm=ti;warmTheme(ti);}
     const far=art('far'+ti),near=art('near'+ti),gnd=art('ground'+ti);
     if(far&&near&&gnd){
       if(ti===8){

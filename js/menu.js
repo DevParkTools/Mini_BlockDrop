@@ -60,6 +60,9 @@ function buildMenu(){
     const hz=Math.max(34,Math.min(W,H)*0.08);
     const hit={label:'?',x:W-pad-hz,y:pad,w:hz,h:hz,act:()=>menuAction('help')};
     menu.push(hit);
+    const sit={label:'설정',x:W-pad*1.4-hz*2.7,y:pad,w:hz*1.7,h:hz,act:()=>menuAction('set')};
+    menu.push(sit);
+    menuNav.push({it:sit,btn:true});
     menuNav.push({it:hit,btn:true});
   }else if(state==='setupC'){
     y=hb;
@@ -82,6 +85,7 @@ function buildMenu(){
     y=H*0.36;
     add('resume','계속','primary');
     add('restart','다시 시작');
+    add('set','설정');
     add('help','도움말');
     add('menu','메뉴');
   }else if(state==='help'){

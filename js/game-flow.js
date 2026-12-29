@@ -134,6 +134,7 @@ function menuAction(id){
   if(id==='classic')goState('setupC');
   else if(id==='standard')startStandard();
   else if(id==='net')mp.open();
+  else if(id==='set')DPSettings.open();
   else if(id==='help'){helpFrom=state;goState('help');}
   else if(id==='helpBack')goState(helpFrom);
   else if(id==='battle')goState('setupB');
