@@ -212,7 +212,7 @@ function drawGame(g,hue){
     const k=g.popups.length-1-i;
     ctx.globalAlpha=a;
     ctx.save();
-    const pc=p.sz>=1.5?'hsl('+((performance.now()/3)%360)+',100%,65%)':p.col;
+    const pc=p.sz>=1.5?'#ffe03a':p.col;
     const py=cy-p.t*cs*0.8+k*cs*1.25;
     const ps=cs*(k===0?1.0:0.78)*p.sz*(1+0.7*Math.max(0,1-p.t*5));
     if(p.sz>=1.4){

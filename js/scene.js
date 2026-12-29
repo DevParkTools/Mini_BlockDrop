@@ -720,7 +720,7 @@ class Scene{
       txt('라인 '+this.lastLines+' / '+this.goal,4,VH-7,9.5,'#fff','left','700');
     }
     if(this.flash>0){
-      ctx.fillStyle='rgba(255,255,255,'+(this.flash*0.7)+')';
+      ctx.fillStyle='rgba(255,255,255,'+(this.flash*0.15)+')';
       ctx.fillRect(0,0,vw,VH);
     }
     if(this.fade>0){

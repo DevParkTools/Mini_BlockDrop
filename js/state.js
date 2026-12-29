@@ -7,7 +7,7 @@ let TS=null,TT=0,TC=0,helpFrom='title';
 let overT=0,tickRows=0,newRec=false,titleT=0,iris=0,cdLast=0;
 const confetti=[];
 const fx={shake:0,flash:0};
-function fxShake(v){if(OPT.shake&&v>fx.shake)fx.shake=v;}
+function fxShake(v){v*=.4;if(OPT.shake&&v>fx.shake)fx.shake=v;}
 const TG={over:false,lines:0,level:5,goal:0,cfg:{mode:'modern'}};
 let hi=0,wins=0,losses=0;
 const his={classic:0,standard:0,mission:0};
