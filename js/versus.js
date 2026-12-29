@@ -69,3 +69,4 @@ const mp=DPMulti.setup({
   onEnd(){vsRun=false;P.releaseAll();},
   onExit(){VS=null;vsRun=false;menuAction('menu');}
 });
+DPRotate.button({css:'left:128px;top:14px',when:()=>(state==='title'||state==='pause')&&!mp.busy});
